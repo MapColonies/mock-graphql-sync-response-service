@@ -2,7 +2,6 @@ import type { Request, Response, RequestHandler } from 'express';
 import type { Logger } from '@map-colonies/js-logger';
 import httpStatus from 'http-status-codes';
 import { inject, injectable } from 'tsyringe';
-import { Counter, type Registry } from 'prom-client';
 import { SERVICES } from '@common/constants';
 import { MockDataManager } from '../models/mockDataManager';
 import type { GraphQLMockResponse, GraphQLRequestBody } from '../types';
@@ -12,20 +11,10 @@ const DEFAULT_LAYER_NAME = 'unknown';
 
 @injectable()
 export class GraphqlController {
-  private readonly graphqlRequestsCounter: Counter;
-
   public constructor(
     @inject(SERVICES.LOGGER) private readonly logger: Logger,
-    @inject(MockDataManager) private readonly manager: MockDataManager,
-    @inject(SERVICES.METRICS) private readonly metricsRegistry: Registry
-  ) {
-    this.graphqlRequestsCounter = new Counter({
-      name: 'mock_graphql_requests_total',
-      help: 'number of mock graphql requests served',
-      labelNames: ['layer'],
-      registers: [this.metricsRegistry],
-    });
-  }
+    @inject(MockDataManager) private readonly manager: MockDataManager
+  ) {}
 
   public handleQuery: RequestHandler = (req: Request, res: Response) => {
     const body = req.body as GraphQLRequestBody | undefined;
@@ -34,7 +23,6 @@ export class GraphqlController {
     const sequence = (req.header('sequence') ?? '0').trim();
 
     this.logger.info({ msg: 'mock graphql query received', layerName, sequence });
-    this.graphqlRequestsCounter.inc({ layer: layerName });
 
     const payload: GraphQLMockResponse = this.manager.getPage(layerName, sequence);
     res.status(httpStatus.OK).json(payload);
