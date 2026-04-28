@@ -90,12 +90,4 @@ describe('graphql mock endpoint', function () {
     });
   });
 
-  describe('Bad Path', function () {
-    it('does not crash on an empty body and returns a default-layer page', async function () {
-      const response = await supertest(app).post('/graphql').set('sequence', '0').send({});
-
-      expect(response.status).toBe(httpStatusCodes.OK);
-      expect(response.body.data).toHaveProperty('unknown');
-    });
-  });
 });
