@@ -78,5 +78,24 @@ describe('graphql mock endpoint', function () {
       expect(response.body.data).toHaveProperty('roads');
       expect(response.body.data.roads).toHaveLength(1);
     });
+
+    it('defaults to sequence "0" when the header is missing (initial page returned)', async function () {
+      const response = await supertest(app)
+        .post('/graphql')
+        .send({ query: 'query { obstacles { id geom properties } }' });
+
+      expect(response.status).toBe(httpStatusCodes.OK);
+      expect(response.body.extensions.fetchedEntitiesCount).toBe(1);
+      expect(response.body.extensions.sequence).toBe('1');
+    });
+  });
+
+  describe('Bad Path', function () {
+    it('does not crash on an empty body and returns a default-layer page', async function () {
+      const response = await supertest(app).post('/graphql').set('sequence', '0').send({});
+
+      expect(response.status).toBe(httpStatusCodes.OK);
+      expect(response.body.data).toHaveProperty('unknown');
+    });
   });
 });
