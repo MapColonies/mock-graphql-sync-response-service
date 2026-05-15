@@ -8,14 +8,26 @@ const NEXT_SEQUENCE = '1';
 
 const sampleObject: MockLayerObject = {
   id: 'mock-obj-1',
-  geom: {
-    type: 'Point',
-    coordinates: [34.7818, 32.0853],
+  createdBy: 'mock-graphql-sync-response-service',
+  creationTime: '2025-01-01T00:00:00.000+00:00',
+  deleted: false,
+  entityVersion: 1,
+  geography: {
+    coordinates: [
+      { latitude: 32.7453754, longitude: 35.1867382 },
+      { latitude: 32.7454701, longitude: 35.1854494 },
+    ],
+    graphicsObjectKind: { value: 'LINE' },
+    height: null,
+    obstacleHeightsRange: { displayName: 'mock-range' },
   },
-  properties: {
-    source: 'mock-graphql-sync-response-service',
-    note: 'fixed sample object for prod smoke test',
+  identifiers: {
+    essence: { displayName: 'mock-essence', value: 'MOCK_ESSENCE' },
+    name: null,
+    number: 'mock-number',
   },
+  lastUpdateTime: '2025-01-01T00:00:00.000+00:00',
+  lastUpdatedBy: null,
 };
 
 @injectable()
