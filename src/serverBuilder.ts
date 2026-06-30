@@ -11,7 +11,7 @@ import { collectMetricsExpressMiddleware } from '@map-colonies/prometheus';
 import { Registry } from 'prom-client';
 import type { ConfigType } from '@common/config';
 import { SERVICES } from '@common/constants';
-import { GRAPHQL_ROUTER_SYMBOL } from './graphql/routes/graphqlRouter';
+import { GRAPHQL_ROUTER_SYMBOL } from './graphqlClient/routes/graphqlRouter';
 
 @injectable()
 export class ServerBuilder {
