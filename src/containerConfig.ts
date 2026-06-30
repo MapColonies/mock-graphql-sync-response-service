@@ -6,7 +6,7 @@ import { jsLogger } from '@map-colonies/js-logger';
 import { type InjectionObject, registerDependencies } from '@common/dependencyRegistration';
 import { SERVICES, SERVICE_NAME } from '@common/constants';
 import { getTracing } from '@common/tracing';
-import { graphqlRouterFactory, GRAPHQL_ROUTER_SYMBOL } from './graphql/routes/graphqlRouter';
+import { graphqlRouterFactory, GRAPHQL_ROUTER_SYMBOL } from './graphqlClient/routes/graphqlRouter';
 import { getConfig } from './common/config';
 
 export interface RegisterOptions {
