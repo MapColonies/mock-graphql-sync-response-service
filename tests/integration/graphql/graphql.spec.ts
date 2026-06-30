@@ -51,7 +51,7 @@ describe('graphql mock endpoint', function () {
   });
 
   describe('Happy Path', function () {
-    it('returns one mock object on the first call (sequence="0") with extensions.sequence advanced to "1"', async function () {
+    it('returns six mock object on the first call (sequence="0") with extensions.sequence advanced to "1"', async function () {
       const response = await supertest(app).post('/graphql').set('sequence', '0').send({ query: OBSTACLE_QUERY });
 
       expect(response.status).toBe(httpStatusCodes.OK);
@@ -59,13 +59,13 @@ describe('graphql mock endpoint', function () {
         data: { obstacles: expect.any(Array) },
         extensions: {
           sequence: '1',
-          fetchedEntitiesCount: 1,
+          fetchedEntitiesCount: 6,
           deletedEntitiesCount: 0,
           deletedEntitiesIds: [],
         },
       });
-      expect(response.body.data.obstacles).toHaveLength(1);
-      expect(response.body.data.obstacles[0]).toMatchObject({
+      expect(response.body.data.obstacles).toHaveLength(6);
+      expect(response.body.data.obstacles[5]).toMatchObject({
         id: expect.any(String),
         deleted: false,
         geography: {
@@ -96,14 +96,14 @@ describe('graphql mock endpoint', function () {
 
       expect(response.status).toBe(httpStatusCodes.OK);
       expect(response.body.data).toHaveProperty('roads');
-      expect(response.body.data.roads).toHaveLength(1);
+      expect(response.body.data.roads).toHaveLength(6);
     });
 
     it('defaults to sequence "0" when the header is missing (initial page returned)', async function () {
       const response = await supertest(app).post('/graphql').send({ query: OBSTACLE_QUERY });
 
       expect(response.status).toBe(httpStatusCodes.OK);
-      expect(response.body.extensions.fetchedEntitiesCount).toBe(1);
+      expect(response.body.extensions.fetchedEntitiesCount).toBe(6);
       expect(response.body.extensions.sequence).toBe('1');
     });
   });
